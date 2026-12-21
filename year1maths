@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UASA Matematik Tahun 1 - Interaktif (BM / EN)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .fraction-part {
+            cursor: pointer;
+            transition: fill 0.2s ease, background-color 0.2s ease;
+        }
+        .fraction-part:hover {
+            opacity: 0.85;
+        }
+        .fraction-selected {
+            fill: #3b82f6 !important;
+            background-color: #3b82f6 !important;
+        }
+        .input-correct {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+        }
+        .input-wrong {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+            color: #b91c1c !important;
+        }
+        .lazim-grid input {
+            width: 2.5rem;
+            height: 2.5rem;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-sky-500 to-indigo-600 text-white shadow-lg sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="text-center sm:text-left">
+                <h1 id="ui-title" class="text-2xl sm:text-3xl font-bold tracking-wide flex items-center justify-center sm:justify-start gap-2">
+                    <span>📚</span> UASA Matematik Tahun 1
+                </h1>
+                <p id="ui-subtitle" class="text-sky-100 text-sm">Latihan Interaktif & Semakan Markah Automatik (50 Markah)</p>
+            </div>
+            
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <!-- Language Switcher -->
+                <div class="bg-sky-800/40 p-1 rounded-full flex items-center border border-white/20">
+                    <button id="btn-lang-ms" onclick="setLanguage('ms')" class="px-3 py-1 rounded-full text-xs font-bold transition bg-white text-indigo-700 shadow-sm">
+                        BM
+                    </button>
+                    <button id="btn-lang-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold transition text-white hover:bg-white/10">
+                        EN
+                    </button>
+                </div>
+
+                <div id="headerScoreBadge" class="hidden bg-white text-indigo-700 font-display font-bold px-5 py-2 rounded-full shadow-md text-lg">
+                    <span id="ui-score-label">Markah:</span> <span id="topScoreText">0</span>% (<span id="topGradeText">-</span>)
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8 space-y-8">
+
+        <!-- Arahan Ringkas -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-sky-100 flex items-start gap-4">
+            <div class="text-3xl">💡</div>
+            <div>
+                <h2 id="ui-instr-title" class="font-display font-semibold text-lg text-sky-800">Arahan Kepada Murid:</h2>
+                <p id="ui-instr-body" class="text-slate-600 text-sm sm:text-base">
+                    Jawab semua soalan dari <strong>Soalan 1 hingga Soalan 6</strong>. Apabila sudah selesai, klik butang <strong>"Semak Jawapan"</strong> di bahagian bawah untuk melihat markah dan pembetulan!
+                </p>
+            </div>
+        </div>
+
+        <!-- ==================== SOALAN 1 (6 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-emerald-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q1-title" class="font-display text-2xl font-bold text-emerald-700">SOALAN 1</h2>
+                <span id="ui-q1-badge" class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full">6 Markah</span>
+            </div>
+
+            <!-- 1a -->
+            <div class="mb-8">
+                <p id="ui-q1a-desc" class="font-semibold text-slate-700 mb-3">a) Susunkan nombor di bawah dalam tertib menaik dan menurun. <span class="text-xs text-slate-400 font-normal">(2 markah)</span></p>
+                
+                <div id="q1a-numbers" class="flex flex-wrap gap-2 justify-center bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">95</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">65</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">85</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">70</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">80</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">90</span>
+                    <span class="bg-white border-2 border-slate-700 font-bold text-lg px-3 py-1 rounded-lg shadow-sm">75</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label id="ui-q1a-asc-label" class="block text-sm font-semibold text-slate-600 mb-2">Tertib Menaik (Kecil ke Besar):</label>
+                        <div class="flex flex-wrap gap-2" id="q1a-asc">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-asc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                        </div>
+                        <p id="fb-q1a-asc" class="text-xs mt-1 font-medium hidden"></p>
+                    </div>
+                    <div>
+                        <label id="ui-q1a-desc-label" class="block text-sm font-semibold text-slate-600 mb-2">Tertib Menurun (Besar ke Kecil):</label>
+                        <div class="flex flex-wrap gap-2" id="q1a-desc">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                            <input type="number" class="q1a-desc-in w-12 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                        </div>
+                        <p id="fb-q1a-desc" class="text-xs mt-1 font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 1b -->
+            <div class="mb-8">
+                <p id="ui-q1b-desc" class="font-semibold text-slate-700 mb-3">b) Susunan nombor di bawah dalam tertib menaik dua-dua. <span class="text-xs text-slate-400 font-normal">(1 markah)</span></p>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                    <svg viewBox="0 0 500 100" class="w-full max-w-md h-auto mb-3">
+                        <path d="M 40 55 Q 80 15 120 55" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <path d="M 120 55 Q 160 15 200 55" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <path d="M 200 55 Q 240 15 280 55" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <path d="M 280 55 Q 320 15 360 55" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <path d="M 360 55 Q 400 15 440 55" fill="none" stroke="#0f172a" stroke-width="2" />
+                        <line x1="25" y1="60" x2="475" y2="60" stroke="#0f172a" stroke-width="2.5" />
+                        <polygon points="475,55 485,60 475,65" fill="#0f172a" />
+                        <line x1="40" y1="53" x2="40" y2="67" stroke="#0f172a" stroke-width="2" /><text x="40" y="85" text-anchor="middle" font-weight="bold" font-size="14">0</text>
+                        <line x1="120" y1="53" x2="120" y2="67" stroke="#0f172a" stroke-width="2" /><text x="120" y="85" text-anchor="middle" font-weight="bold" font-size="14">2</text>
+                        <line x1="200" y1="53" x2="200" y2="67" stroke="#0f172a" stroke-width="2" /><text x="200" y="85" text-anchor="middle" font-weight="bold" font-size="14">4</text>
+                        <line x1="280" y1="53" x2="280" y2="67" stroke="#0f172a" stroke-width="2" /><text x="280" y="85" text-anchor="middle" font-weight="bold" font-size="14">6</text>
+                        <line x1="360" y1="53" x2="360" y2="67" stroke="#0f172a" stroke-width="2" />
+                        <rect x="342" y="70" width="36" height="24" fill="#fef08a" stroke="#0f172a" stroke-width="1.5" rx="4" />
+                        <text x="360" y="87" text-anchor="middle" font-weight="bold" font-size="14">X</text>
+                        <line x1="440" y1="53" x2="440" y2="67" stroke="#0f172a" stroke-width="2" /><text x="440" y="85" text-anchor="middle" font-weight="bold" font-size="14">10</text>
+                    </svg>
+                    <div class="flex flex-wrap justify-center items-center gap-3">
+                        <span id="ui-q1b-q" class="font-medium text-center">Berapakah nilai nombor yang bertanda "X"?</span>
+                        <input id="q1b" type="number" placeholder="?" class="w-20 h-11 text-center font-bold border-2 border-slate-300 rounded-lg focus:border-emerald-500 focus:outline-none">
+                    </div>
+                    <p id="fb-q1b" class="text-xs mt-2 font-medium hidden"></p>
+                </div>
+            </div>
+
+            <!-- 1c -->
+            <div>
+                <p id="ui-q1c-desc" class="font-semibold text-slate-700 mb-3">c) Tuliskan nombor dalam bentuk angka. <span class="text-xs text-slate-400 font-normal">(3 markah)</span></p>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col gap-2">
+                        <span id="q1ci-text" class="text-sm font-medium">i. Lima puluh tiga</span>
+                        <input id="q1ci" type="number" class="w-full h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        <p id="fb-q1ci" class="text-xs font-medium hidden"></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col gap-2">
+                        <span id="q1cii-text" class="text-sm font-medium">ii. Sembilan puluh tujuh</span>
+                        <input id="q1cii" type="number" class="w-full h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        <p id="fb-q1cii" class="text-xs font-medium hidden"></p>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col gap-2">
+                        <span id="q1ciii-text" class="text-sm font-medium">iii. Empat puluh lapan</span>
+                        <input id="q1ciii" type="number" class="w-full h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        <p id="fb-q1ciii" class="text-xs font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SOALAN 2 (10 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-amber-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q2-title" class="font-display text-2xl font-bold text-amber-700">SOALAN 2</h2>
+                <span id="ui-q2-badge" class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">10 Markah</span>
+            </div>
+
+            <!-- 2a -->
+            <div class="mb-8">
+                <p id="ui-q2a-desc" class="font-semibold text-slate-700 mb-3">a) Bundarkan nombor berikut kepada puluh yang terdekat. <span class="text-xs text-slate-400 font-normal">(6 markah)</span></p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div class="border-2 border-slate-700 rounded-xl overflow-hidden text-center">
+                        <div class="bg-amber-50 py-2 font-bold text-2xl border-b-2 border-slate-700"><span class="underline">8</span>8</div>
+                        <div class="p-2"><input id="q2a1" type="number" class="w-full h-10 text-center font-bold border border-slate-300 rounded-lg"></div>
+                        <p id="fb-q2a1" class="text-xs pb-1 hidden"></p>
+                    </div>
+                    <div class="border-2 border-slate-700 rounded-xl overflow-hidden text-center">
+                        <div class="bg-amber-50 py-2 font-bold text-2xl border-b-2 border-slate-700"><span class="underline">5</span>3</div>
+                        <div class="p-2"><input id="q2a2" type="number" class="w-full h-10 text-center font-bold border border-slate-300 rounded-lg"></div>
+                        <p id="fb-q2a2" class="text-xs pb-1 hidden"></p>
+                    </div>
+                    <div class="border-2 border-slate-700 rounded-xl overflow-hidden text-center">
+                        <div class="bg-amber-50 py-2 font-bold text-2xl border-b-2 border-slate-700"><span class="underline">7</span>6</div>
+                        <div class="p-2"><input id="q2a3" type="number" class="w-full h-10 text-center font-bold border border-slate-300 rounded-lg"></div>
+                        <p id="fb-q2a3" class="text-xs pb-1 hidden"></p>
+                    </div>
+                    <div class="border-2 border-slate-700 rounded-xl overflow-hidden text-center">
+                        <div class="bg-amber-50 py-2 font-bold text-2xl border-b-2 border-slate-700"><span class="underline">2</span>4</div>
+                        <div class="p-2"><input id="q2a4" type="number" class="w-full h-10 text-center font-bold border border-slate-300 rounded-lg"></div>
+                        <p id="fb-q2a4" class="text-xs pb-1 hidden"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2b -->
+            <div>
+                <p id="ui-q2b-desc" class="font-semibold text-slate-700 mb-3">b) Tuliskan simbol ‘ + ’, ‘ - ’, atau ‘ = ’. <span class="text-xs text-slate-400 font-normal">(4 markah)</span></p>
+                <div class="space-y-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p id="q2bi-text" class="text-sm font-medium mb-2">i. 3 dan 6 jadi 9</p>
+                        <div class="flex items-center gap-3 text-xl font-bold">
+                            <span>3</span>
+                            <select id="q2bi1" class="w-16 h-11 text-center border-2 border-slate-300 rounded-lg bg-white">
+                                <option value="">?</option><option value="+">+</option><option value="-">-</option><option value="=">=</option>
+                            </select>
+                            <span>6</span>
+                            <select id="q2bi2" class="w-16 h-11 text-center border-2 border-slate-300 rounded-lg bg-white">
+                                <option value="">?</option><option value="+">+</option><option value="-">-</option><option value="=">=</option>
+                            </select>
+                            <span>9</span>
+                        </div>
+                        <p id="fb-q2bi" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p id="q2bii-text" class="text-sm font-medium mb-2">ii. Beza 14 dan 4 ialah 10</p>
+                        <div class="flex items-center gap-3 text-xl font-bold">
+                            <span>14</span>
+                            <select id="q2bii1" class="w-16 h-11 text-center border-2 border-slate-300 rounded-lg bg-white">
+                                <option value="">?</option><option value="+">+</option><option value="-">-</option><option value="=">=</option>
+                            </select>
+                            <span>4</span>
+                            <select id="q2bii2" class="w-16 h-11 text-center border-2 border-slate-300 rounded-lg bg-white">
+                                <option value="">?</option><option value="+">+</option><option value="-">-</option><option value="=">=</option>
+                            </select>
+                            <span>10</span>
+                        </div>
+                        <p id="fb-q2bii" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SOALAN 3 (12 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-sky-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q3-title" class="font-display text-2xl font-bold text-sky-700">SOALAN 3</h2>
+                <span id="ui-q3-badge" class="bg-sky-100 text-sky-800 text-xs font-bold px-3 py-1 rounded-full">12 Markah</span>
+            </div>
+            <p id="ui-q3a-desc" class="font-semibold text-slate-700 mb-4">a) Selesaikan operasi tambah dan tolak dalam bentuk lazim. <span class="text-xs text-slate-400 font-normal">(2 markah setiap satu)</span></p>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="q3-container">
+                <!-- Generated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SOALAN 4 (7 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-purple-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q4-title" class="font-display text-2xl font-bold text-purple-700">SOALAN 4</h2>
+                <span id="ui-q4-badge" class="bg-purple-100 text-purple-800 text-xs font-bold px-3 py-1 rounded-full">7 Markah</span>
+            </div>
+
+            <!-- 4a -->
+            <div class="mb-8 space-y-4">
+                <p id="ui-q4a-desc" class="font-semibold text-slate-700">a) Selesaikan masalah. <span class="text-xs text-slate-400 font-normal">(4 markah)</span></p>
+                
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                    <p id="q4ai-text" class="text-sm sm:text-base mb-3">i. Ibu masak <strong>15</strong> ekor sotong. Adik makan <strong>4</strong> ekor sotong tersebut. Berapakah ekor sotong yang tinggal?</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="q4ai-n1" type="number" placeholder="15" class="w-16 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                        <select id="q4ai-op" class="w-14 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                            <option value="">?</option><option value="+">+</option><option value="-">-</option>
+                        </select>
+                        <input id="q4ai-n2" type="number" placeholder="4" class="w-16 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                        <span class="font-bold">=</span>
+                        <input id="q4ai-ans" type="number" placeholder="?" class="w-20 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                    </div>
+                    <p id="fb-q4ai" class="text-xs mt-2 font-medium hidden"></p>
+                </div>
+
+                <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                    <p id="q4aii-text" class="text-sm sm:text-base mb-3">ii. Sarah membeli <strong>9</strong> buah buku. Hariz membeli <strong>5</strong> buah buku. Berapa jumlah buku yang mereka beli?</p>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input id="q4aii-n1" type="number" placeholder="9" class="w-16 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                        <select id="q4aii-op" class="w-14 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                            <option value="">?</option><option value="+">+</option><option value="-">-</option>
+                        </select>
+                        <input id="q4aii-n2" type="number" placeholder="5" class="w-16 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                        <span class="font-bold">=</span>
+                        <input id="q4aii-ans" type="number" placeholder="?" class="w-20 h-10 text-center font-bold border-2 border-slate-300 rounded-lg bg-white">
+                    </div>
+                    <p id="fb-q4aii" class="text-xs mt-2 font-medium hidden"></p>
+                </div>
+            </div>
+
+            <!-- 4b -->
+            <div>
+                <p id="ui-q4b-desc" class="font-semibold text-slate-700 mb-3">b) Warnakan objek mengikut pecahan yang dinyatakan (klik bahagian untuk mewarna). <span class="text-xs text-slate-400 font-normal">(3 markah)</span></p>
+                <div class="grid sm:grid-cols-3 gap-6 text-center">
+                    <!-- i. -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                        <span id="q4bi-label" class="font-semibold mb-3">i. Satu perdua</span>
+                        <svg viewBox="0 0 100 100" class="w-28 h-28" id="frac-1">
+                            <path d="M50,50 L50,5 A45,45 0 0,0 50,95 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" class="fraction-part" onclick="toggleFrac(this)" />
+                            <path d="M50,50 L50,95 A45,45 0 0,0 50,5 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" class="fraction-part" onclick="toggleFrac(this)" />
+                        </svg>
+                        <p id="fb-q4bi" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                    <!-- ii. -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center justify-center">
+                        <span id="q4bii-label" class="font-semibold mb-6">ii. Dua perempat</span>
+                        <div class="grid grid-cols-4 w-40 h-12 border-2 border-slate-800 rounded overflow-hidden" id="frac-2">
+                            <div class="border-r-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="border-r-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="border-r-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                        </div>
+                        <p id="fb-q4bii" class="text-xs mt-5 font-medium hidden"></p>
+                    </div>
+                    <!-- iii. -->
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                        <span id="q4biii-label" class="font-semibold mb-3">iii. Tiga perempat</span>
+                        <div class="grid grid-cols-2 w-28 h-28 border-2 border-slate-800 rounded overflow-hidden" id="frac-3">
+                            <div class="border-r-2 border-b-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="border-b-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="border-r-2 border-slate-800 bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                            <div class="bg-white fraction-part" onclick="toggleFracDiv(this)"></div>
+                        </div>
+                        <p id="fb-q4biii" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SOALAN 5 (8 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-rose-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q5-title" class="font-display text-2xl font-bold text-rose-700">SOALAN 5</h2>
+                <span id="ui-q5-badge" class="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1 rounded-full">8 Markah</span>
+            </div>
+
+            <!-- 5a -->
+            <div class="mb-8">
+                <p id="ui-q5a-desc" class="font-semibold text-slate-700 mb-3">a) Rajah di bawah menunjukkan wang milik Aisyah.</p>
+                
+                <div id="q5a-money" class="flex flex-wrap items-center justify-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200 mb-4">
+                    <!-- Injected via JS -->
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span id="ui-q5ai-text" class="text-sm sm:text-base font-medium">i. Berapakah jumlah wang yang dimiliki oleh Aisyah?</span>
+                        <div class="flex items-center gap-1">
+                            <span class="font-bold">RM</span>
+                            <input id="q5ai" type="number" step="0.01" placeholder="0.00" class="w-24 h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        </div>
+                        <p id="fb-q5ai" class="text-xs font-medium hidden"></p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <span id="ui-q5aii-text" class="text-sm sm:text-base font-medium">ii. Aisyah telah membeli pensil dengan harga RM 2.00. Berapa baki wang Aisyah yang tinggal?</span>
+                        <div class="flex items-center gap-1">
+                            <span class="font-bold">RM</span>
+                            <input id="q5aii" type="number" step="0.01" placeholder="0.00" class="w-24 h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        </div>
+                        <p id="fb-q5aii" class="text-xs font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5b -->
+            <div>
+                <p id="ui-q5b-desc" class="font-semibold text-slate-700 mb-3">b) Selesaikan dalam bentuk lazim. <span class="text-xs text-slate-400 font-normal">(6 markah)</span></p>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <p id="q5bi-label" class="font-bold mb-2">i. 85 sen + 10 sen =</p>
+                        <div class="flex items-center justify-center gap-1">
+                            <input id="q5bi" type="number" class="w-20 h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                            <span class="font-semibold">sen</span>
+                        </div>
+                        <p id="fb-q5bi" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <p id="q5bii-label" class="font-bold mb-2">ii. 55 sen - 25 sen =</p>
+                        <div class="flex items-center justify-center gap-1">
+                            <input id="q5bii" type="number" class="w-20 h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                            <span class="font-semibold">sen</span>
+                        </div>
+                        <p id="fb-q5bii" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <p id="q5biii-label" class="font-bold mb-2">iii. RM 35 + RM 15 =</p>
+                        <div class="flex items-center justify-center gap-1">
+                            <span class="font-semibold">RM</span>
+                            <input id="q5biii" type="number" class="w-20 h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        </div>
+                        <p id="fb-q5biii" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SOALAN 6 (7 Markah) ==================== -->
+        <section class="bg-white rounded-3xl p-6 shadow-md border-t-4 border-teal-400">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="ui-q6-title" class="font-display text-2xl font-bold text-teal-700">SOALAN 6</h2>
+                <span id="ui-q6-badge" class="bg-teal-100 text-teal-800 text-xs font-bold px-3 py-1 rounded-full">7 Markah</span>
+            </div>
+
+            <!-- 6a -->
+            <div class="mb-8">
+                <p id="ui-q6a-desc" class="font-semibold text-slate-700 mb-3">a) Tuliskan waktu yang ditunjukkan pada jam dalam perkataan. <span class="text-xs text-slate-400 font-normal">(3 markah)</span></p>
+                <div class="grid sm:grid-cols-3 gap-4" id="q6a-clocks">
+                    <!-- Clocks injected by JS -->
+                </div>
+            </div>
+
+            <!-- 6b -->
+            <div>
+                <p id="ui-q6b-desc" class="font-semibold text-slate-700 mb-3">b) Tuliskan waktu yang ditunjukkan pada jam dalam jam dan minit (contoh: 1:05). <span class="text-xs text-slate-400 font-normal">(4 markah)</span></p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="q6b-clocks">
+                    <!-- Clocks injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col items-center gap-3 pt-4">
+            <div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+                <button id="ui-btn-check" onclick="checkAllAnswers()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display font-bold text-xl px-10 py-4 rounded-2xl shadow-lg transform transition hover:scale-105 active:scale-95">
+                    ✅ Semak Jawapan & Kira Markah
+                </button>
+                <button id="ui-btn-reset" onclick="resetQuiz()" class="bg-white hover:bg-slate-100 text-slate-700 font-display font-semibold text-lg px-8 py-4 rounded-2xl shadow border border-slate-300 transition">
+                    🔄 Mula Semula
+                </button>
+            </div>
+            <button onclick="toggleQuestionSet()" id="switchSetBtn" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-display font-bold text-lg px-10 py-3 rounded-2xl shadow-md transform transition hover:scale-105 active:scale-95">
+                ➡️ Soalan Lain (Set 2)
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center shadow-2xl transform transition-all">
+            <div id="modalEmoji" class="text-6xl mb-3">🎉</div>
+            <h3 id="ui-modal-title" class="font-display text-2xl font-bold text-slate-800 mb-1">Keputusan UASA Anda!</h3>
+            <p id="modalMessage" class="text-slate-600 mb-4 text-sm"></p>
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl py-4 mb-6">
+                <div id="ui-modal-score-label" class="text-sm text-sky-700 font-semibold uppercase tracking-wider">Jumlah Markah</div>
+                <div class="font-display text-5xl font-bold text-indigo-700"><span id="modalScore">0</span><span class="text-3xl text-slate-400">%</span></div>
+                <div id="modalGrade" class="text-2xl font-display font-bold mt-2"></div>
+                <div id="modalPercent" class="text-sm font-medium text-slate-500 mt-1"></div>
+            </div>
+            <button id="ui-modal-btn" onclick="closeModal()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold py-3 rounded-xl shadow">
+                Lihat Pembetulan
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'ms'; // 'ms' or 'en'
+        let currentSet = 1;
+
+        // --- UI Translation Dictionary ---
+        const uiText = {
+            ms: {
+                title: '<span>📚</span> UASA Matematik Tahun 1',
+                subtitle: 'Latihan Interaktif & Semakan Markah Automatik (100%)',
+                scoreLabel: 'Markah:',
+                instrTitle: 'Arahan Kepada Murid:',
+                instrBody: 'Jawab semua soalan dari <strong>Soalan 1 hingga Soalan 6</strong>. Apabila sudah selesai, klik butang <strong>"Semak Jawapan"</strong> di bahagian bawah untuk melihat markah dan pembetulan!',
+                qLabel: 'SOALAN',
+                markBadge: (n) => `${n} Markah`,
+                q1aDesc: 'a) Susunkan nombor di bawah dalam tertib menaik dan menurun. <span class="text-xs text-slate-400 font-normal">(2 markah)</span>',
+                q1aAsc: 'Tertib Menaik (Kecil ke Besar):',
+                q1aDescL: 'Tertib Menurun (Besar ke Kecil):',
+                q1bQ: 'Berapakah nilai nombor yang bertanda "X"?',
+                q1cDesc: 'c) Tuliskan nombor dalam bentuk angka. <span class="text-xs text-slate-400 font-normal">(3 markah)</span>',
+                q2aDesc: 'a) Bundarkan nombor berikut kepada puluh yang terdekat. <span class="text-xs text-slate-400 font-normal">(6 markah)</span>',
+                q2bDesc: 'b) Tuliskan simbol ‘ + ’, ‘ - ’, atau ‘ = ’. <span class="text-xs text-slate-400 font-normal">(4 markah)</span>',
+                q3aDesc: 'a) Selesaikan operasi tambah dan tolak dalam bentuk lazim. <span class="text-xs text-slate-400 font-normal">(2 markah setiap satu)</span>',
+                q4aDesc: 'a) Selesaikan masalah. <span class="text-xs text-slate-400 font-normal">(4 markah)</span>',
+                q4bDesc: 'b) Warnakan objek mengikut pecahan yang dinyatakan (klik bahagian untuk mewarna). <span class="text-xs text-slate-400 font-normal">(3 markah)</span>',
+                q5aDesc: 'a) Rajah di bawah menunjukkan wang milik Aisyah.',
+                q5aiText: 'i. Berapakah jumlah wang yang dimiliki oleh Aisyah?',
+                q5bDesc: 'b) Selesaikan dalam bentuk lazim. <span class="text-xs text-slate-400 font-normal">(6 markah)</span>',
+                q6aDesc: 'a) Tuliskan waktu yang ditunjukkan pada jam dalam perkataan. <span class="text-xs text-slate-400 font-normal">(3 markah)</span>',
+                q6bDesc: 'b) Tuliskan waktu yang ditunjukkan pada jam dalam jam dan minit (contoh: 1:05). <span class="text-xs text-slate-400 font-normal">(4 markah)</span>',
+                btnCheck: '✅ Semak Jawapan & Kira Markah',
+                btnReset: '🔄 Mula Semula',
+                btnNextSet: '➡️ Soalan Lain (Set 2)',
+                btnPrevSet: '⬅️ Kembali ke Set 1',
+                modalTitle: 'Keputusan UASA Anda!',
+                modalScoreLabel: 'Jumlah Markah',
+                modalBtn: 'Lihat Pembetulan',
+                pctLabel: 'Skor Asal',
+                gradeLabel: 'Gred:',
+                failLabel: 'Gagal',
+                msgHigh: 'Syabas! Prestasi yang sangat cemerlang!',
+                msgMid: 'Bagus! Teruskan usaha untuk lebih cemerlang.',
+                msgLow: 'Jangan putus asa! Cuba ulang kaji dan jawab lagi.',
+                correct: 'Betul!',
+                correctBoth: 'Betul kedua-duanya!',
+                ansLabel: 'Jawapan:',
+                ansCorrectLabel: 'Jawapan betul:',
+                shadeLabel: (n) => `Warnakan ${n} bahagian`,
+                andWord: 'dan',
+                examplePrefix: 'Contoh:'
+            },
+            en: {
+                title: '<span>📚</span> Year 1 Mathematics UASA',
+                subtitle: 'Interactive Practice & Auto-Grading (100%)',
+                scoreLabel: 'Score:',
+                instrTitle: 'Instructions to Students:',
+                instrBody: 'Answer all questions from <strong>Question 1 to Question 6</strong>. When finished, click the <strong>"Check Answers"</strong> button at the bottom to see your score and corrections!',
+                qLabel: 'QUESTION',
+                markBadge: (n) => `${n} Marks`,
+                q1aDesc: 'a) Arrange the numbers below in ascending and descending order. <span class="text-xs text-slate-400 font-normal">(2 marks)</span>',
+                q1aAsc: 'Ascending Order (Smallest to Largest):',
+                q1aDescL: 'Descending Order (Largest to Smallest):',
+                q1bQ: 'What is the value of the number marked "X"?',
+                q1cDesc: 'c) Write the numbers in numerals. <span class="text-xs text-slate-400 font-normal">(3 marks)</span>',
+                q2aDesc: 'a) Round off the following numbers to the nearest ten. <span class="text-xs text-slate-400 font-normal">(6 marks)</span>',
+                q2bDesc: 'b) Write the symbol ‘ + ’, ‘ - ’, or ‘ = ’. <span class="text-xs text-slate-400 font-normal">(4 marks)</span>',
+                q3aDesc: 'a) Solve the addition and subtraction operations. <span class="text-xs text-slate-400 font-normal">(2 marks each)</span>',
+                q4aDesc: 'a) Solve the word problems. <span class="text-xs text-slate-400 font-normal">(4 marks)</span>',
+                q4bDesc: 'b) Shade the objects according to the given fractions (click parts to shade). <span class="text-xs text-slate-400 font-normal">(3 marks)</span>',
+                q5aDesc: 'a) The diagram below shows the money owned by Aisyah.',
+                q5aiText: 'i. What is the total amount of money Aisyah has?',
+                q5bDesc: 'b) Solve the following. <span class="text-xs text-slate-400 font-normal">(6 marks)</span>',
+                q6aDesc: 'a) Write the time shown on the clock in words. <span class="text-xs text-slate-400 font-normal">(3 marks)</span>',
+                q6bDesc: 'b) Write the time shown on the clock in hours and minutes (e.g. 1:05). <span class="text-xs text-slate-400 font-normal">(4 marks)</span>',
+                btnCheck: '✅ Check Answers & Calculate Score',
+                btnReset: '🔄 Start Over',
+                btnNextSet: '➡️ Another Set (Set 2)',
+                btnPrevSet: '⬅️ Back to Set 1',
+                modalTitle: 'Your UASA Result!',
+                modalScoreLabel: 'Total Score',
+                modalBtn: 'View Corrections',
+                pctLabel: 'Raw Score',
+                gradeLabel: 'Grade:',
+                failLabel: 'Fail',
+                msgHigh: 'Congratulations! Excellent performance!',
+                msgMid: 'Good job! Keep practicing to do even better.',
+                msgLow: 'Don\'t give up! Revise and try again.',
+                correct: 'Correct!',
+                correctBoth: 'Both are correct!',
+                ansLabel: 'Answer:',
+                ansCorrectLabel: 'Correct answer:',
+                shadeLabel: (n) => `Shade ${n} part(s)`,
+                andWord: 'and',
+                examplePrefix: 'Example:'
+            }
+        };
+
+        // --- Quiz Data Sets (Bilingual) ---
+        const quizSets = {
+            1: {
+                q1aNums: [95, 65, 85, 70, 80, 90, 75],
+                q1aAsc: ['65','70','75','80','85','90','95'],
+                q1aDesc: ['95','90','85','80','75','70','65'],
+                q1bLabels: [0, 2, 4, 6, 'X', 10],
+                q1bAns: '8',
+                q1bDesc: {
+                    ms: 'b) Susunan nombor di bawah dalam tertib menaik dua-dua. <span class="text-xs text-slate-400 font-normal">(1 markah)</span>',
+                    en: 'b) The number sequence below is in ascending order by twos. <span class="text-xs text-slate-400 font-normal">(1 mark)</span>'
+                },
+                q1c: [
+                    { ms: 'i. Lima puluh tiga', en: 'i. Fifty-three', ans: 53 },
+                    { ms: 'ii. Sembilan puluh tujuh', en: 'ii. Ninety-seven', ans: 97 },
+                    { ms: 'iii. Empat puluh lapan', en: 'iii. Forty-eight', ans: 48 }
+                ],
+                q2a: [
+                    { h: '8', o: '8', ans: 90 },
+                    { h: '5', o: '3', ans: 50 },
+                    { h: '7', o: '6', ans: 80 },
+                    { h: '2', o: '4', ans: 20 }
+                ],
+                q2b: [
+                    { ms: 'i. 3 dan 6 jadi 9', en: 'i. 3 and 6 make 9', n1: 3, n2: 6, n3: 9, op1: '+', op2: '=' },
+                    { ms: 'ii. Beza 14 dan 4 ialah 10', en: 'ii. The difference between 14 and 4 is 10', n1: 14, n2: 4, n3: 10, op1: '-', op2: '=' }
+                ],
+                q3: [
+                    { id: 'i', a: 23, op: '+', b: 35, ans: 58 },
+                    { id: 'ii', a: 44, op: '+', b: 32, ans: 76 },
+                    { id: 'iii', a: 72, op: '+', b: 18, ans: 90 },
+                    { id: 'iv', a: 15, op: '-', b: 10, ans: 5 },
+                    { id: 'v', a: 26, op: '-', b: 12, ans: 14 },
+                    { id: 'vi', a: 88, op: '-', b: 59, ans: 29 }
+                ],
+                q4a: [
+                    {
+                        ms: 'i. Ibu masak <strong>15</strong> ekor sotong. Adik makan <strong>4</strong> ekor sotong tersebut. Berapakah ekor sotong yang tinggal?',
+                        en: 'i. Mother cooked <strong>15</strong> squids. Little brother ate <strong>4</strong> of them. How many squids are left?',
+                        n1: 15, op: '-', n2: 4, ans: 11
+                    },
+                    {
+                        ms: 'ii. Sarah membeli <strong>9</strong> buah buku. Hariz membeli <strong>5</strong> buah buku. Berapa jumlah buku yang mereka beli?',
+                        en: 'ii. Sarah bought <strong>9</strong> books. Hariz bought <strong>5</strong> books. How many books did they buy in total?',
+                        n1: 9, op: '+', n2: 5, ans: 14
+                    }
+                ],
+                q4b: [
+                    { ms: 'i. Satu perdua', en: 'i. One over two (Half)', count: 1 },
+                    { ms: 'ii. Dua perempat', en: 'ii. Two over four', count: 2 },
+                    { ms: 'iii. Tiga perempat', en: 'iii. Three over four', count: 3 }
+                ],
+                q5a: {
+                    moneyHTML: `
+                        <div class="w-32 h-16 bg-emerald-600 text-white rounded-lg border-2 border-emerald-800 shadow flex flex-col justify-between p-1.5 font-display"><div class="flex justify-between text-xs"><span>RM5</span><span>BNM</span></div><div class="text-center font-bold text-lg leading-none">5</div><div class="text-[9px] text-right">LIMA RINGGIT</div></div>
+                        <div class="w-32 h-16 bg-sky-600 text-white rounded-lg border-2 border-sky-800 shadow flex flex-col justify-between p-1.5 font-display"><div class="flex justify-between text-xs"><span>RM1</span><span>BNM</span></div><div class="text-center font-bold text-lg leading-none">1</div><div class="text-[9px] text-right">SATU RINGGIT</div></div>
+                        <div class="w-16 h-16 rounded-full bg-amber-300 border-4 border-amber-500 shadow flex flex-col items-center justify-center font-bold text-amber-900"><span class="text-lg leading-none">50</span><span class="text-[10px]">sen</span></div>
+                        <div class="w-16 h-16 rounded-full bg-amber-300 border-4 border-amber-500 shadow flex flex-col items-center justify-center font-bold text-amber-900"><span class="text-lg leading-none">50</span><span class="text-[10px]">sen</span></div>
+                    `,
+                    total: 7,
+                    q2Text: {
+                        ms: 'ii. Aisyah telah membeli pensil dengan harga RM 2.00. Berapa baki wang Aisyah yang tinggal?',
+                        en: 'ii. Aisyah bought a pencil for RM 2.00. How much money does Aisyah have left?'
+                    },
+                    balance: 5
+                },
+                q5b: [
+                    { text: 'i. 85 sen + 10 sen =', ans: 95, unit: 'sen' },
+                    { text: 'ii. 55 sen - 25 sen =', ans: 30, unit: 'sen' },
+                    { text: 'iii. RM 35 + RM 15 =', ans: 50, unit: 'RM' }
+                ],
+                q6a: [
+                    {
+                        id: 'i', h: 8, m: 0,
+                        label: { ms: 'Pukul lapan', en: "Eight o'clock" },
+                        accepts: ['pukul lapan', 'lapan', "eight o'clock", 'eight oclock', 'eight']
+                    },
+                    {
+                        id: 'ii', h: 11, m: 30,
+                        label: { ms: 'Pukul sebelas setengah', en: 'Half past eleven' },
+                        accepts: ['pukul sebelas setengah', 'sebelas setengah', 'pukul sebelas tiga puluh', 'sebelas tiga puluh', 'half past eleven', 'eleven thirty']
+                    },
+                    {
+                        id: 'iii', h: 10, m: 15,
+                        label: { ms: 'Pukul sepuluh suku', en: 'Quarter past ten' },
+                        accepts: ['pukul sepuluh suku', 'sepuluh suku', 'pukul sepuluh lima belas', 'sepuluh lima belas', 'quarter past ten', 'ten fifteen']
+                    }
+                ],
+                q6b: [
+                    { id: '1', h: 10, m: 5, accepts: ['10:05', '10.05'] },
+                    { id: '2', h: 11, m: 20, accepts: ['11:20', '11.20'] },
+                    { id: '3', h: 8, m: 10, accepts: ['8:10', '08:10', '8.10', '08.10'] },
+                    { id: '4', h: 1, m: 35, accepts: ['1:35', '01:35', '1.35', '01.35'] }
+                ]
+            },
+            2: {
+                q1aNums: [42, 12, 32, 17, 27, 37, 22],
+                q1aAsc: ['12','17','22','27','32','37','42'],
+                q1aDesc: ['42','37','32','27','22','17','12'],
+                q1bLabels: [10, 15, 20, 'X', 30, 35],
+                q1bAns: '25',
+                q1bDesc: {
+                    ms: 'b) Susunan nombor di bawah dalam tertib menaik lima-lima. <span class="text-xs text-slate-400 font-normal">(1 markah)</span>',
+                    en: 'b) The number sequence below is in ascending order by fives. <span class="text-xs text-slate-400 font-normal">(1 mark)</span>'
+                },
+                q1c: [
+                    { ms: 'i. Tiga puluh sembilan', en: 'i. Thirty-nine', ans: 39 },
+                    { ms: 'ii. Lapan puluh satu', en: 'ii. Eighty-one', ans: 81 },
+                    { ms: 'iii. Enam puluh empat', en: 'iii. Sixty-four', ans: 64 }
+                ],
+                q2a: [
+                    { h: '4', o: '6', ans: 50 },
+                    { h: '6', o: '2', ans: 60 },
+                    { h: '3', o: '7', ans: 40 },
+                    { h: '9', o: '1', ans: 90 }
+                ],
+                q2b: [
+                    { ms: 'i. 7 dan 5 jadi 12', en: 'i. 7 and 5 make 12', n1: 7, n2: 5, n3: 12, op1: '+', op2: '=' },
+                    { ms: 'ii. Beza 18 dan 6 ialah 12', en: 'ii. The difference between 18 and 6 is 12', n1: 18, n2: 6, n3: 12, op1: '-', op2: '=' }
+                ],
+                q3: [
+                    { id: 'i', a: 31, op: '+', b: 46, ans: 77 },
+                    { id: 'ii', a: 55, op: '+', b: 24, ans: 79 },
+                    { id: 'iii', a: 64, op: '+', b: 29, ans: 93 },
+                    { id: 'iv', a: 19, op: '-', b: 8, ans: 11 },
+                    { id: 'v', a: 48, op: '-', b: 23, ans: 25 },
+                    { id: 'vi', a: 72, op: '-', b: 36, ans: 36 }
+                ],
+                q4a: [
+                    {
+                        ms: 'i. Ali ada <strong>18</strong> biji guli. Dia beri <strong>5</strong> biji kepada adiknya. Berapa biji guli yang tinggal?',
+                        en: 'i. Ali has <strong>18</strong> marbles. He gives <strong>5</strong> marbles to his brother. How many marbles are left?',
+                        n1: 18, op: '-', n2: 5, ans: 13
+                    },
+                    {
+                        ms: 'ii. Siti petik <strong>8</strong> kuntum bunga. Aina petik <strong>6</strong> kuntum bunga. Berapa jumlah bunga mereka?',
+                        en: 'ii. Siti picked <strong>8</strong> flowers. Aina picked <strong>6</strong> flowers. How many flowers did they pick in total?',
+                        n1: 8, op: '+', n2: 6, ans: 14
+                    }
+                ],
+                q4b: [
+                    { ms: 'i. Satu perdua', en: 'i. One over two (Half)', count: 1 },
+                    { ms: 'ii. Tiga perempat', en: 'ii. Three over four', count: 3 },
+                    { ms: 'iii. Satu perempat', en: 'iii. One over four (Quarter)', count: 1 }
+                ],
+                q5a: {
+                    moneyHTML: `
+                        <div class="w-32 h-16 bg-emerald-600 text-white rounded-lg border-2 border-emerald-800 shadow flex flex-col justify-between p-1.5 font-display"><div class="flex justify-between text-xs"><span>RM5</span><span>BNM</span></div><div class="text-center font-bold text-lg leading-none">5</div><div class="text-[9px] text-right">LIMA RINGGIT</div></div>
+                        <div class="w-32 h-16 bg-emerald-600 text-white rounded-lg border-2 border-emerald-800 shadow flex flex-col justify-between p-1.5 font-display"><div class="flex justify-between text-xs"><span>RM5</span><span>BNM</span></div><div class="text-center font-bold text-lg leading-none">5</div><div class="text-[9px] text-right">LIMA RINGGIT</div></div>
+                        <div class="w-16 h-16 rounded-full bg-amber-300 border-4 border-amber-500 shadow flex flex-col items-center justify-center font-bold text-amber-900"><span class="text-lg leading-none">50</span><span class="text-[10px]">sen</span></div>
+                        <div class="w-16 h-16 rounded-full bg-amber-300 border-4 border-amber-500 shadow flex flex-col items-center justify-center font-bold text-amber-900"><span class="text-lg leading-none">50</span><span class="text-[10px]">sen</span></div>
+                    `,
+                    total: 11,
+                    q2Text: {
+                        ms: 'ii. Aisyah telah membeli buku dengan harga RM 4.00. Berapa baki wang Aisyah yang tinggal?',
+                        en: 'ii. Aisyah bought a book for RM 4.00. How much money does Aisyah have left?'
+                    },
+                    balance: 7
+                },
+                q5b: [
+                    { text: 'i. 60 sen + 25 sen =', ans: 85, unit: 'sen' },
+                    { text: 'ii. 75 sen - 35 sen =', ans: 40, unit: 'sen' },
+                    { text: 'iii. RM 40 + RM 25 =', ans: 65, unit: 'RM' }
+                ],
+                q6a: [
+                    {
+                        id: 'i', h: 3, m: 0,
+                        label: { ms: 'Pukul tiga', en: "Three o'clock" },
+                        accepts: ['pukul tiga', 'tiga', "three o'clock", 'three oclock', 'three']
+                    },
+                    {
+                        id: 'ii', h: 7, m: 30,
+                        label: { ms: 'Pukul tujuh setengah', en: 'Half past seven' },
+                        accepts: ['pukul tujuh setengah', 'tujuh setengah', 'pukul tujuh tiga puluh', 'tujuh tiga puluh', 'half past seven', 'seven thirty']
+                    },
+                    {
+                        id: 'iii', h: 5, m: 15,
+                        label: { ms: 'Pukul lima suku', en: 'Quarter past five' },
+                        accepts: ['pukul lima suku', 'lima suku', 'pukul lima lima belas', 'lima lima belas', 'quarter past five', 'five fifteen']
+                    }
+                ],
+                q6b: [
+                    { id: '1', h: 9, m: 15, accepts: ['9:15', '09:15', '9.15', '09.15'] },
+                    { id: '2', h: 2, m: 40, accepts: ['2:40', '02:40', '2.40', '02.40'] },
+                    { id: '3', h: 6, m: 25, accepts: ['6:25', '06:25', '6.25', '06.25'] },
+                    { id: '4', h: 4, m: 50, accepts: ['4:50', '04:50', '4.50', '04.50'] }
+                ]
+            }
+        };
+
+        // --- Helper: Draw Analog Clock SVG ---
+        function createClockSVG(hour, minute) {
+            const minAngle = minute * 6;
+            const hrAngle = (hour % 12) * 30 + minute * 0.5;
+            let ticks = '';
+            for (let i = 1; i <= 12; i++) {
+                const a = (i * 30 - 90) * Math.PI / 180;
+                const x = 50 + 36 * Math.cos(a);
+                const y = 50 + 36 * Math.sin(a) + 3.5;
+                ticks += `<text x="${x}" y="${y}" font-size="9" font-weight="bold" text-anchor="middle" fill="#1e293b">${i}</text>`;
+            }
+            return `
+            <svg viewBox="0 0 100 100" class="w-28 h-28 mx-auto drop-shadow-sm">
+                <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                ${ticks}
+                <line x1="50" y1="50" x2="${50 + 20 * Math.sin(hrAngle * Math.PI / 180)}" y2="${50 - 20 * Math.cos(hrAngle * Math.PI / 180)}" stroke="#0f172a" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="50" y1="50" x2="${50 + 30 * Math.sin(minAngle * Math.PI / 180)}" y2="${50 - 30 * Math.cos(minAngle * Math.PI / 180)}" stroke="#ef4444" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="3" fill="#0f172a"/>
+            </svg>`;
+        }
+
+        // --- Language Switcher ---
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnMs = document.getElementById('btn-lang-ms');
+            const btnEn = document.getElementById('btn-lang-en');
+            if (lang === 'ms') {
+                btnMs.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
+                btnEn.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-white hover:bg-white/10';
+            } else {
+                btnEn.className = 'px-3 py-1 rounded-full text-xs font-bold transition bg-white text-indigo-700 shadow-sm';
+                btnMs.className = 'px-3 py-1 rounded-full text-xs font-bold transition text-white hover:bg-white/10';
+            }
+
+            applyTranslations();
+            renderCurrentSet(true); // Preserve user inputs while updating labels
+        }
+
+        function applyTranslations() {
+            const t = uiText[currentLang];
+            document.getElementById('ui-title').innerHTML = t.title;
+            document.getElementById('ui-subtitle').textContent = t.subtitle;
+            document.getElementById('ui-score-label').textContent = t.scoreLabel;
+            document.getElementById('ui-instr-title').textContent = t.instrTitle;
+            document.getElementById('ui-instr-body').innerHTML = t.instrBody;
+
+            document.getElementById('ui-q1-title').textContent = `${t.qLabel} 1`;
+            document.getElementById('ui-q1-badge').textContent = t.markBadge(6);
+            document.getElementById('ui-q1a-desc').innerHTML = t.q1aDesc;
+            document.getElementById('ui-q1a-asc-label').textContent = t.q1aAsc;
+            document.getElementById('ui-q1a-desc-label').textContent = t.q1aDescL;
+            document.getElementById('ui-q1b-q').textContent = t.q1bQ;
+            document.getElementById('ui-q1c-desc').innerHTML = t.q1cDesc;
+
+            document.getElementById('ui-q2-title').textContent = `${t.qLabel} 2`;
+            document.getElementById('ui-q2-badge').textContent = t.markBadge(10);
+            document.getElementById('ui-q2a-desc').innerHTML = t.q2aDesc;
+            document.getElementById('ui-q2b-desc').innerHTML = t.q2bDesc;
+
+            document.getElementById('ui-q3-title').textContent = `${t.qLabel} 3`;
+            document.getElementById('ui-q3-badge').textContent = t.markBadge(12);
+            document.getElementById('ui-q3a-desc').innerHTML = t.q3aDesc;
+
+            document.getElementById('ui-q4-title').textContent = `${t.qLabel} 4`;
+            document.getElementById('ui-q4-badge').textContent = t.markBadge(7);
+            document.getElementById('ui-q4a-desc').innerHTML = t.q4aDesc;
+            document.getElementById('ui-q4b-desc').innerHTML = t.q4bDesc;
+
+            document.getElementById('ui-q5-title').textContent = `${t.qLabel} 5`;
+            document.getElementById('ui-q5-badge').textContent = t.markBadge(8);
+            document.getElementById('ui-q5a-desc').textContent = t.q5aDesc;
+            document.getElementById('ui-q5ai-text').textContent = t.q5aiText;
+            document.getElementById('ui-q5b-desc').innerHTML = t.q5bDesc;
+
+            document.getElementById('ui-q6-title').textContent = `${t.qLabel} 6`;
+            document.getElementById('ui-q6-badge').textContent = t.markBadge(7);
+            document.getElementById('ui-q6a-desc').innerHTML = t.q6aDesc;
+            document.getElementById('ui-q6b-desc').innerHTML = t.q6bDesc;
+
+            document.getElementById('ui-btn-check').textContent = t.btnCheck;
+            document.getElementById('ui-btn-reset').textContent = t.btnReset;
+            document.getElementById('switchSetBtn').textContent = currentSet === 1 ? t.btnNextSet : t.btnPrevSet;
+
+            document.getElementById('ui-modal-title').textContent = t.modalTitle;
+            document.getElementById('ui-modal-score-label').textContent = t.modalScoreLabel;
+            document.getElementById('ui-modal-btn').textContent = t.modalBtn;
+        }
+
+        function renderCurrentSet(preserveInputs = false) {
+            const set = quizSets[currentSet];
+            const t = uiText[currentLang];
+
+            // Save existing dynamic input values if switching language
+            const savedQ3 = {};
+            const savedQ6a = {};
+            const savedQ6b = {};
+            if (preserveInputs) {
+                set.q3.forEach(item => { const el = document.getElementById('q3-' + item.id); if (el) savedQ3[item.id] = el.value; });
+                set.q6a.forEach(c => { const el = document.getElementById('q6a-' + c.id); if (el) savedQ6a[c.id] = el.value; });
+                set.q6b.forEach(c => { const el = document.getElementById('q6b-' + c.id); if (el) savedQ6b[c.id] = el.value; });
+            }
+
+            // Update Q1a numbers
+            const numBoxes = document.querySelectorAll('#q1a-numbers span');
+            numBoxes.forEach((el, idx) => { el.textContent = set.q1aNums[idx]; });
+
+            // Update Q1b
+            document.getElementById('ui-q1b-desc').innerHTML = set.q1bDesc[currentLang];
+            const svgTexts = document.querySelectorAll('section:nth-of-type(1) svg text');
+            svgTexts.forEach((txt, idx) => { if (set.q1bLabels[idx] !== undefined) txt.textContent = set.q1bLabels[idx]; });
+
+            // Update Q1c
+            document.getElementById('q1ci-text').textContent = set.q1c[0][currentLang];
+            document.getElementById('q1cii-text').textContent = set.q1c[1][currentLang];
+            document.getElementById('q1ciii-text').textContent = set.q1c[2][currentLang];
+
+            // Update Q2a
+            const q2aCards = document.querySelectorAll('section:nth-of-type(2) .grid-cols-2 > div > div:first-child');
+            q2aCards.forEach((card, idx) => { card.innerHTML = `<span class="underline">${set.q2a[idx].h}</span>${set.q2a[idx].o}`; });
+
+            // Update Q2b
+            document.getElementById('q2bi-text').textContent = set.q2b[0][currentLang];
+            document.getElementById('q2bii-text').textContent = set.q2b[1][currentLang];
+            const q2bRows = document.querySelectorAll('section:nth-of-type(2) .space-y-4 > div');
+            set.q2b.forEach((item, idx) => {
+                const spans = q2bRows[idx].querySelectorAll('.text-xl span');
+                spans[0].textContent = item.n1;
+                spans[1].textContent = item.n2;
+                spans[2].textContent = item.n3;
+            });
+
+            // Update Q3
+            const q3Container = document.getElementById('q3-container');
+            q3Container.innerHTML = '';
+            set.q3.forEach(item => {
+                const val = preserveInputs && savedQ3[item.id] ? savedQ3[item.id] : '';
+                q3Container.innerHTML += `
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col items-center">
+                        <div class="text-sm font-bold text-slate-500 self-start mb-1">${item.id}.</div>
+                        <div class="font-mono text-xl font-bold w-24 text-right">
+                            <div>${item.a}</div>
+                            <div class="border-b-2 border-slate-800 pb-1"><span class="float-left">${item.op}</span>${item.b}</div>
+                            <div class="pt-2">
+                                <input id="q3-${item.id}" type="number" value="${val}" class="w-full h-10 text-right pr-2 font-bold border-2 border-slate-300 rounded-lg bg-white">
+                            </div>
+                        </div>
+                        <p id="fb-q3-${item.id}" class="text-xs mt-2 font-medium hidden"></p>
+                    </div>
+                `;
+            });
+
+            // Update Q4a
+            document.getElementById('q4ai-text').innerHTML = set.q4a[0][currentLang];
+            document.getElementById('q4ai-n1').placeholder = set.q4a[0].n1;
+            document.getElementById('q4ai-n2').placeholder = set.q4a[0].n2;
+            document.getElementById('q4aii-text').innerHTML = set.q4a[1][currentLang];
+            document.getElementById('q4aii-n1').placeholder = set.q4a[1].n1;
+            document.getElementById('q4aii-n2').placeholder = set.q4a[1].n2;
+
+            // Update Q4b labels
+            document.getElementById('q4bi-label').textContent = set.q4b[0][currentLang];
+            document.getElementById('q4bii-label').textContent = set.q4b[1][currentLang];
+            document.getElementById('q4biii-label').textContent = set.q4b[2][currentLang];
+
+            // Update Q5a
+            document.getElementById('q5a-money').innerHTML = set.q5a.moneyHTML;
+            document.getElementById('ui-q5aii-text').textContent = set.q5a.q2Text[currentLang];
+
+            // Update Q5b
+            document.getElementById('q5bi-label').textContent = set.q5b[0].text;
+            document.getElementById('q5bii-label').textContent = set.q5b[1].text;
+            document.getElementById('q5biii-label').textContent = set.q5b[2].text;
+
+            // Update Q6a
+            const q6aContainer = document.getElementById('q6a-clocks');
+            q6aContainer.innerHTML = '';
+            set.q6a.forEach(c => {
+                const val = preserveInputs && savedQ6a[c.id] ? savedQ6a[c.id] : '';
+                q6aContainer.innerHTML += `
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <div class="font-bold text-sm text-slate-500 mb-2">${c.id}.</div>
+                        ${createClockSVG(c.h, c.m)}
+                        <input id="q6a-${c.id}" type="text" value="${val}" class="mt-3 w-full h-10 text-center text-sm font-semibold border-2 border-slate-300 rounded-lg">
+                        <p id="fb-q6a-${c.id}" class="text-xs mt-1 font-medium hidden"></p>
+                    </div>
+                `;
+            });
+
+            // Update Q6b
+            const q6bContainer = document.getElementById('q6b-clocks');
+            q6bContainer.innerHTML = '';
+            set.q6b.forEach(c => {
+                const val = preserveInputs && savedQ6b[c.id] ? savedQ6b[c.id] : '';
+                q6bContainer.innerHTML += `
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-center">
+                        ${createClockSVG(c.h, c.m)}
+                        <input id="q6b-${c.id}" type="text" value="${val}" class="mt-3 w-full h-10 text-center font-bold border-2 border-slate-300 rounded-lg">
+                        <p id="fb-q6b-${c.id}" class="text-xs mt-1 font-medium hidden"></p>
+                    </div>
+                `;
+            });
+
+            document.getElementById('switchSetBtn').textContent = currentSet === 1 ? t.btnNextSet : t.btnPrevSet;
+        }
+
+        function toggleQuestionSet() {
+            currentSet = currentSet === 1 ? 2 : 1;
+            renderCurrentSet(false);
+            resetQuiz();
+        }
+
+        // Initial Render
+        applyTranslations();
+        renderCurrentSet(false);
+
+        // --- Interactive Fractions ---
+        function toggleFrac(el) {
+            el.classList.toggle('fraction-selected');
+        }
+        function toggleFracDiv(el) {
+            el.classList.toggle('fraction-selected');
+        }
+
+        // --- Helper for Feedback ---
+        function setFeedback(elId, isCorrect, text, inputEl = null) {
+            const fb = document.getElementById(elId);
+            fb.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+            fb.classList.add(isCorrect ? 'text-emerald-600' : 'text-rose-600');
+            fb.textContent = text;
+            if (inputEl) {
+                inputEl.classList.remove('input-correct', 'input-wrong');
+                inputEl.classList.add(isCorrect ? 'input-correct' : 'input-wrong');
+            }
+        }
+
+        // --- Check All Answers ---
+        function checkAllAnswers() {
+            let score = 0;
+            const set = quizSets[currentSet];
+            const t = uiText[currentLang];
+
+            // Soalan 1a (2m)
+            const ascAns = set.q1aAsc;
+            const ascInputs = Array.from(document.querySelectorAll('.q1a-asc-in'));
+            const ascUser = ascInputs.map(i => i.value.trim());
+            const ascOk = JSON.stringify(ascUser) === JSON.stringify(ascAns);
+            if (ascOk) score += 1;
+            setFeedback('fb-q1a-asc', ascOk, ascOk ? `${t.correct} (+1m)` : `${t.ansCorrectLabel} ${ascAns.join(', ')}`);
+            ascInputs.forEach((inp, idx) => {
+                inp.classList.remove('input-correct', 'input-wrong');
+                inp.classList.add(inp.value.trim() === ascAns[idx] ? 'input-correct' : 'input-wrong');
+            });
+
+            const descAns = set.q1aDesc;
+            const descInputs = Array.from(document.querySelectorAll('.q1a-desc-in'));
+            const descUser = descInputs.map(i => i.value.trim());
+            const descOk = JSON.stringify(descUser) === JSON.stringify(descAns);
+            if (descOk) score += 1;
+            setFeedback('fb-q1a-desc', descOk, descOk ? `${t.correct} (+1m)` : `${t.ansCorrectLabel} ${descAns.join(', ')}`);
+            descInputs.forEach((inp, idx) => {
+                inp.classList.remove('input-correct', 'input-wrong');
+                inp.classList.add(inp.value.trim() === descAns[idx] ? 'input-correct' : 'input-wrong');
+            });
+
+            // Soalan 1b (1m)
+            const q1b = document.getElementById('q1b');
+            const q1bOk = q1b.value.trim() === set.q1bAns;
+            if (q1bOk) score += 1;
+            setFeedback('fb-q1b', q1bOk, q1bOk ? `${t.correct} (+1m)` : `${t.ansLabel} ${set.q1bAns}`, q1b);
+
+            // Soalan 1c (3m)
+            const checkNum = (id, ans) => {
+                const el = document.getElementById(id);
+                const ok = el.value.trim() === String(ans);
+                if (ok) score += 1;
+                setFeedback('fb-' + id, ok, ok ? `${t.correct} (+1m)` : `${t.ansLabel} ${ans}`, el);
+            };
+            checkNum('q1ci', set.q1c[0].ans);
+            checkNum('q1cii', set.q1c[1].ans);
+            checkNum('q1ciii', set.q1c[2].ans);
+
+            // Soalan 2a (6m - 1.5m each)
+            const checkRound = (id, ans) => {
+                const el = document.getElementById(id);
+                const ok = el.value.trim() === String(ans);
+                if (ok) score += 1.5;
+                setFeedback('fb-' + id, ok, ok ? `${t.correct} (+1.5m)` : `${t.ansLabel} ${ans}`, el);
+            };
+            checkRound('q2a1', set.q2a[0].ans);
+            checkRound('q2a2', set.q2a[1].ans);
+            checkRound('q2a3', set.q2a[2].ans);
+            checkRound('q2a4', set.q2a[3].ans);
+
+            // Soalan 2b (4m - 1m each symbol)
+            const checkSym = (id1, a1, id2, a2, fbId) => {
+                const e1 = document.getElementById(id1);
+                const e2 = document.getElementById(id2);
+                const ok1 = e1.value === a1;
+                const ok2 = e2.value === a2;
+                if (ok1) score += 1;
+                if (ok2) score += 1;
+                e1.classList.remove('input-correct','input-wrong'); e1.classList.add(ok1 ? 'input-correct':'input-wrong');
+                e2.classList.remove('input-correct','input-wrong'); e2.classList.add(ok2 ? 'input-correct':'input-wrong');
+                setFeedback(fbId, ok1 && ok2, (ok1 && ok2) ? `${t.correctBoth} (+2m)` : `${t.ansLabel} ${a1} ${t.andWord} ${a2}`);
+            };
+            checkSym('q2bi1', set.q2b[0].op1, 'q2bi2', set.q2b[0].op2, 'fb-q2bi');
+            checkSym('q2bii1', set.q2b[1].op1, 'q2bii2', set.q2b[1].op2, 'fb-q2bii');
+
+            // Soalan 3 (12m - 2m each)
+            set.q3.forEach(item => {
+                const el = document.getElementById('q3-' + item.id);
+                const ok = el.value.trim() === String(item.ans);
+                if (ok) score += 2;
+                setFeedback('fb-q3-' + item.id, ok, ok ? `${t.correct} (+2m)` : `${t.ansLabel} ${item.ans}`, el);
+            });
+
+            // Soalan 4a (4m - 2m each)
+            const q4ai = set.q4a[0];
+            const q4aiOk = document.getElementById('q4ai-op').value === q4ai.op && document.getElementById('q4ai-ans').value.trim() === String(q4ai.ans);
+            if (q4aiOk) score += 2;
+            setFeedback('fb-q4ai', q4aiOk, q4aiOk ? `${t.correct} (+2m)` : `${t.ansLabel} ${q4ai.n1} ${q4ai.op} ${q4ai.n2} = ${q4ai.ans}`);
+
+            const q4aii = set.q4a[1];
+            const q4aiiOk = document.getElementById('q4aii-op').value === q4aii.op && document.getElementById('q4aii-ans').value.trim() === String(q4aii.ans);
+            if (q4aiiOk) score += 2;
+            setFeedback('fb-q4aii', q4aiiOk, q4aiiOk ? `${t.correct} (+2m)` : `${t.ansLabel} ${q4aii.n1} ${q4aii.op} ${q4aii.n2} = ${q4aii.ans}`);
+
+            // Soalan 4b (3m - 1m each)
+            const checkFrac = (containerId, expectedCount, fbId) => {
+                const count = document.querySelectorAll(`#${containerId} .fraction-selected`).length;
+                const ok = count === expectedCount;
+                if (ok) score += 1;
+                setFeedback(fbId, ok, ok ? `${t.correct} (+1m)` : t.shadeLabel(expectedCount));
+            };
+            checkFrac('frac-1', set.q4b[0].count, 'fb-q4bi');
+            checkFrac('frac-2', set.q4b[1].count, 'fb-q4bii');
+            checkFrac('frac-3', set.q4b[2].count, 'fb-q4biii');
+
+            // Soalan 5a (2m)
+            const q5aiEl = document.getElementById('q5ai');
+            const q5aiOk = parseFloat(q5aiEl.value) === set.q5a.total;
+            if (q5aiOk) score += 1;
+            setFeedback('fb-q5ai', q5aiOk, q5aiOk ? `${t.correct} (+1m)` : `${t.ansLabel} RM ${set.q5a.total}.00`, q5aiEl);
+
+            const q5aiiEl = document.getElementById('q5aii');
+            const q5aiiOk = parseFloat(q5aiiEl.value) === set.q5a.balance;
+            if (q5aiiOk) score += 1;
+            setFeedback('fb-q5aii', q5aiiOk, q5aiiOk ? `${t.correct} (+1m)` : `${t.ansLabel} RM ${set.q5a.balance}.00`, q5aiiEl);
+
+            // Soalan 5b (6m - 2m each)
+            const check5b = (id, ans) => {
+                const el = document.getElementById(id);
+                const ok = el.value.trim() === String(ans);
+                if (ok) score += 2;
+                setFeedback('fb-' + id, ok, ok ? `${t.correct} (+2m)` : `${t.ansLabel} ${ans}`, el);
+            };
+            check5b('q5bi', set.q5b[0].ans);
+            check5b('q5bii', set.q5b[1].ans);
+            check5b('q5biii', set.q5b[2].ans);
+
+            // Soalan 6a (3m)
+            set.q6a.forEach(c => {
+                const el = document.getElementById('q6a-' + c.id);
+                const val = el.value.trim().toLowerCase();
+                const ok = c.accepts.includes(val);
+                if (ok) score += 1;
+                setFeedback('fb-q6a-' + c.id, ok, ok ? `${t.correct} (+1m)` : `${t.ansLabel} ${c.label[currentLang]}`, el);
+            });
+
+            // Soalan 6b (4m)
+            set.q6b.forEach(c => {
+                const el = document.getElementById('q6b-' + c.id);
+                const val = el.value.trim();
+                const ok = c.accepts.includes(val);
+                if (ok) score += 1;
+                setFeedback('fb-q6b-' + c.id, ok, ok ? `${t.correct} (+1m)` : `${t.ansLabel} ${c.accepts[0]}`, el);
+            });
+
+            // Update Score UI
+            const finalScore = Math.round(score);
+            const pct = Math.round((finalScore / 50) * 100);
+
+            // Calculate Grade (A - F)
+            let grade = 'F';
+            let gradeColor = 'text-rose-600';
+            if (pct >= 82) { grade = 'A'; gradeColor = 'text-emerald-600'; }
+            else if (pct >= 66) { grade = 'B'; gradeColor = 'text-sky-600'; }
+            else if (pct >= 50) { grade = 'C'; gradeColor = 'text-amber-600'; }
+            else if (pct >= 35) { grade = 'D'; gradeColor = 'text-orange-600'; }
+            else if (pct >= 20) { grade = 'E'; gradeColor = 'text-rose-500'; }
+
+            const gradeDisplay = grade === 'F' ? `F (${t.failLabel})` : grade;
+
+            document.getElementById('topScoreText').textContent = pct;
+            document.getElementById('topGradeText').textContent = grade;
+            document.getElementById('headerScoreBadge').classList.remove('hidden');
+
+            document.getElementById('modalScore').textContent = pct;
+            const modalGradeEl = document.getElementById('modalGrade');
+            modalGradeEl.textContent = `${t.gradeLabel} ${gradeDisplay}`;
+            modalGradeEl.className = `text-2xl font-display font-bold mt-2 ${gradeColor}`;
+            document.getElementById('modalPercent').textContent = `${t.pctLabel}: ${finalScore} / 50`;
+
+            const msg = pct >= 82 ? t.msgHigh : pct >= 50 ? t.msgMid : t.msgLow;
+            document.getElementById('modalEmoji').textContent = pct >= 82 ? '🏆' : pct >= 50 ? '👏' : '💪';
+            document.getElementById('modalMessage').textContent = msg;
+
+            document.getElementById('resultModal').classList.remove('hidden');
+            document.getElementById('resultModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+            document.getElementById('resultModal').classList.remove('flex');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input').forEach(i => {
+                i.value = '';
+                i.classList.remove('input-correct', 'input-wrong');
+            });
+            document.querySelectorAll('select').forEach(s => {
+                s.value = '';
+                s.classList.remove('input-correct', 'input-wrong');
+            });
+            document.querySelectorAll('.fraction-part').forEach(p => p.classList.remove('fraction-selected'));
+            document.querySelectorAll('[id^="fb-"]').forEach(f => f.classList.add('hidden'));
+            document.getElementById('headerScoreBadge').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
